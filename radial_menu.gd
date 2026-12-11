@@ -52,12 +52,12 @@ static func IsOpened() -> bool:
 	return !!CurrentMenu
 
 static func EnableLocks() -> void:
-	Controllable.Locks.lock(RadialMenuLock)
+	Controls.lock.lock(RadialMenuLock)
 	OverheadLabel.HiddenLocks.lock(RadialMenuLock)
 	Interactable.ToggleHighlights(false)
 
 static func DisableLocks() -> void:
-	Controllable.Locks.unlock(RadialMenuLock)
+	Controls.lock.unlock(RadialMenuLock)
 	OverheadLabel.HiddenLocks.unlock(RadialMenuLock)
 	Interactable.ResetHighlights()
 

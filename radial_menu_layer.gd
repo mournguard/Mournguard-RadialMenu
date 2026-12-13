@@ -41,7 +41,11 @@ func _update() -> void:
 			return
 		else: i += 1
 
-		if option is Array and option.size():
+		if option is RadialMenuOptionList and !option.options.is_empty():
+			button.text = option.display_name
+			button.submenu = RadialMenuLayer.Construct(menu, option.options)
+			button.pressed.connect(func() -> void: menu.next(button.submenu))
+		elif option is Array and option.size():
 			button.text = menu.more_text
 			button.submenu = RadialMenuLayer.Construct(menu, option)
 			button.pressed.connect(func() -> void: menu.next(button.submenu))

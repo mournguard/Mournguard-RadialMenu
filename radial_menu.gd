@@ -39,7 +39,7 @@ static func Open(_options: Array, _position: Vector2, _track: Node3D = null, _mo
 
 	EnableLocks()
 
-	UI.add_temp_interface(menu as Control)
+	UI.temporary_interface_added.emit(menu as Control)
 
 	CurrentMenu = menu
 	return menu
@@ -53,12 +53,12 @@ static func IsOpened() -> bool:
 
 static func EnableLocks() -> void:
 	Controls.lock.lock(RadialMenuLock)
-	OverheadLabel.HiddenLocks.lock(RadialMenuLock)
+	UI.hide_world_labels.emit(RadialMenuLock)
 	Interactable.ToggleHighlights(false)
 
 static func DisableLocks() -> void:
 	Controls.lock.unlock(RadialMenuLock)
-	OverheadLabel.HiddenLocks.unlock(RadialMenuLock)
+	UI.show_world_labels.emit(RadialMenuLock)
 	Interactable.ResetHighlights()
 
 var base_layer: RadialMenuLayer
@@ -89,7 +89,7 @@ func _update() -> void:
 	%Layers.add_child(base_layer)
 
 func _track_position() -> void:
-	var screen_position := Game.get_viewport().get_camera_3d().unproject_position(_track_target.global_position)
+	var screen_position := get_viewport().get_camera_3d().unproject_position(_track_target.global_position)
 	%Layers.position = screen_position - Vector2.ONE * RADIAL_MENU_SIZE / 2
 	AnchorLine.origin = screen_position
 
@@ -112,7 +112,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		RadialMenu.Close.call_deferred()
 
 func _center_cursor() -> void:
-	var transform := Game.get_viewport().get_final_transform()
+	var transform := get_viewport().get_final_transform()
 	Input.warp_mouse((%Layers.position + Vector2.ONE * RADIAL_MENU_SIZE / 2) * transform.get_scale() + transform.origin)
 
 func previous() -> void:
@@ -143,7 +143,7 @@ func next(new_layer: RadialMenuLayer) -> void:
 func close() -> void:
 	if CurrentMenu == self:
 		CurrentMenu = null
-	UI.remove_temp_interface(self)
+	UI.temporary_interface_removed.emit(self)
 	visible = false
 	queue_free()
 	DisableLocks()

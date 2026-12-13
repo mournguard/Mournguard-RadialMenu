@@ -7,13 +7,13 @@ const MOUSE_ANCHOR_LINE = preload("../Mournguard-Utils/MouseAnchorLine/MouseAnch
 
 static var RadialMenuLock: Lock = Lock.new("RadialMenu")
 
-static var SlowdownRequestInstance := SlowdownRequest.new("Radial Menu")
+static var SlowdownLock := Lock.new("Radial Menu")
 
 static var CurrentMenu: RadialMenu:
 	set(_v):
 		CurrentMenu = _v
-		if CurrentMenu: Game.register_slowdown(SlowdownRequestInstance)
-		else: Game.unregister_slowdown(SlowdownRequestInstance)
+		if CurrentMenu: TimeManagement.register_slowdown(SlowdownLock)
+		else: TimeManagement.unregister_slowdown(SlowdownLock)
 static var AnchorLine: MouseAnchorLine
 
 static func Open(_options: Array, _position: Vector2, _track: Node3D = null, _more_text: String = "More...") -> RadialMenu:
